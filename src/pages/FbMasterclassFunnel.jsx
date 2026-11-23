@@ -626,6 +626,23 @@ export default function FbMasterclassFunnel({
           </div>
         );
 
+      // 11. Custom HTML Element / Full-Bleed Embed (Zero Gaps)
+      case 'html':
+      case 'custom_html':
+        return (
+          <div 
+            key={section.id || idx}
+            className="w-full p-0 m-0 overflow-hidden leading-normal fb-html-embed-block"
+            style={{
+              margin: 0,
+              padding: 0,
+              textAlign: data.align || 'left',
+              maxWidth: data.maxWidth || '100%',
+            }}
+            dangerouslySetInnerHTML={{ __html: data.html || data.content || '' }}
+          />
+        );
+
       default:
         return null;
     }

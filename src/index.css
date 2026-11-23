@@ -10911,3 +10911,19 @@ body.modal-open {
   border-color: #1877f2 !important;
   outline: none;
 }
+
+/* Zero-gap full bleed HTML Embed Elements */
+.fb-html-embed-block {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: normal;
+}
+
+.fb-html-embed-block > *:first-child {
+  margin-top: 0 !important;
+}
+
+.fb-html-embed-block > *:last-child {
+  margin-bottom: 0 !important;
+}

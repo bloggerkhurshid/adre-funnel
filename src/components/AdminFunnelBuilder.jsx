@@ -118,6 +118,24 @@ export default function AdminFunnelBuilder({
     if (showToast) showToast('Sections reset to defaults. Click "Save & Publish" to apply.', 'info');
   };
 
+  // Add Custom HTML Section (Zero Padding, Full Width)
+  const handleAddHtmlSection = () => {
+    const newSec = {
+      id: 'html_' + Date.now(),
+      type: 'html',
+      name: 'Custom HTML / Embed (Zero Gaps)',
+      icon: '💻',
+      enabled: true,
+      data: {
+        html: '<div style="background: #0f172a; color: #ffffff; padding: 24px; text-align: center;">\n  <h3 style="margin: 0; font-size: 20px;">Full-Width Custom HTML Block</h3>\n  <p style="margin: 6px 0 0; color: #94a3b8; font-size: 14px;">Zero gaps on top, bottom &amp; sides.</p>\n</div>',
+        align: 'left'
+      }
+    };
+    setSections(prev => [...prev, newSec]);
+    setExpandedSectionId(newSec.id);
+    if (showToast) showToast('Added Custom HTML section with 0-gap full-width layout!', 'success');
+  };
+
   // Set as Homepage
   const handleSetHome = async () => {
     await funnelManager.setDefaultSlug(selectedSlug);
@@ -579,6 +597,25 @@ export default function AdminFunnelBuilder({
                           </div>
                         )}
 
+                        {/* HTML Element Editor */}
+                        {(sec.type === 'html' || sec.type === 'custom_html') && (
+                          <div className="afb-fields-stack">
+                            <div className="form-group">
+                              <label className="form-label">Custom HTML Code (Full Width &amp; Zero Gaps)</label>
+                              <textarea 
+                                className="form-textarea font-mono"
+                                rows="8"
+                                placeholder="Paste raw HTML, CSS styles, embed code or widgets here..."
+                                value={sec.data?.html || sec.data?.content || ''}
+                                onChange={(e) => updateSectionData(sec.id, 'html', e.target.value)}
+                              />
+                            </div>
+                            <p style={{ fontSize: '0.78rem', color: '#10b981', margin: 0 }}>
+                              ✓ Zero padding &amp; zero margin applied automatically (no gaps on top, bottom or sides).
+                            </p>
+                          </div>
+                        )}
+
                         {/* General Notice for other sections */}
                         {['pillars', 'proofs', 'deliverables', 'curriculum', 'faq'].includes(sec.type) && (
                           <div className="afb-fields-stack">
@@ -613,6 +650,18 @@ export default function AdminFunnelBuilder({
                   </div>
                 );
               })}
+            </div>
+
+            {/* Add Section Action Controls */}
+            <div style={{ display: 'flex', justifyContent: 'center', margin: '20px 0 10px' }}>
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={handleAddHtmlSection}
+                style={{ padding: '10px 20px', borderRadius: '10px', fontSize: '0.88rem' }}
+              >
+                <span>➕ Add Custom HTML / Embed Section (0 Gaps)</span>
+              </button>
             </div>
 
             {/* Bottom Save Bar */}
