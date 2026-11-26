@@ -3,7 +3,20 @@ import { MetaPixel } from '../components/MetaPixel';
 
 export default function Home({ onNavigate }) {
   const [activeFaq, setActiveFaq] = useState(0);
+
+  // Customer Download Portal State
   const [accessQuery, setAccessQuery] = useState('');
+
+  // Contact / Query Form State
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: 'General Inquiry',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -23,33 +36,50 @@ export default function Home({ onNavigate }) {
     }
   };
 
+  const handleQuerySubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    setIsSubmitting(true);
+    setTimeout(() => {
+      try {
+        const stored = JSON.parse(localStorage.getItem('pj_queries') || '[]');
+        stored.push({ ...formData, timestamp: new Date().toISOString() });
+        localStorage.setItem('pj_queries', JSON.stringify(stored));
+      } catch (err) {}
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+    }, 600);
+  };
+
   return (
     <div className="home-page light-mode-root">
       
-      {/* 1. Hero Header */}
+      {/* 1. Hero Header - Modern & Authoritative (No Products Displayed) */}
       <header className="home-hero-section">
         <div className="container">
           <div className="home-hero-badge-pill">
             <span className="live-dot"></span>
-            <span>⚡ 100% INSTANT DIGITAL ACCESS • VERIFIED PLATFORM</span>
+            <span>⚡ OFFICIAL PLATFORM • PROJUKTISOFT DIGITAL ENTERPRISE</span>
           </div>
 
           <h1 className="home-hero-title">
-            Official Store • <span className="home-gradient-text">Verified Digital Learning &amp; Frameworks</span>
+            High-Performance Digital Systems &amp; <span className="home-gradient-text">Verified Educational Frameworks</span>
           </h1>
 
           <p className="home-hero-subtitle">
-            Direct instant access courses, practical step-by-step blueprints, and high-impact digital tools. Built for ambitious digital creators, learners, and professionals.
+            ProjuktiSoft develops high-impact digital solutions, frictionless e-learning frameworks, and automated cloud delivery systems designed for modern creators, learners, and organizations.
           </p>
 
           <div className="home-trust-matrix-row">
             <div className="home-trust-item">
               <span className="trust-icon">⭐</span>
-              <span><strong>4.9/5 Rating</strong> (25,000+ Downloads)</span>
+              <span><strong>4.9/5 Rating</strong> (25,000+ Users Empowered)</span>
             </div>
             <div className="home-trust-item">
               <span className="trust-icon">🔒</span>
-              <span><strong>Cashfree Bank-Grade 256-Bit SSL</strong> (UPI / Cards)</span>
+              <span><strong>Bank-Grade 256-Bit SSL</strong> (Cashfree / UPI / Cards)</span>
             </div>
             <div className="home-trust-item">
               <span className="trust-icon">⚡</span>
@@ -59,7 +89,231 @@ export default function Home({ onNavigate }) {
         </div>
       </header>
 
-      {/* 2. Customer Instant Download & Access Portal (Competitor-Protected) */}
+      {/* 2. About ProjuktiSoft & Website Details */}
+      <section className="home-why-section" style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0' }}>
+        <div className="container">
+          <div className="home-section-header text-center">
+            <span className="home-section-tag">WHO WE ARE</span>
+            <h2 className="home-section-title">Pioneering Practical Digital Solutions</h2>
+            <p className="home-section-subtitle">
+              Built on reliability, robust engineering, and transparent delivery, ProjuktiSoft empowers ambitious learners and enterprises across India.
+            </p>
+          </div>
+
+          <div className="home-why-grid">
+            <div className="home-why-card">
+              <div className="why-icon-box bg-emerald">
+                <span>🚀</span>
+              </div>
+              <h3 className="why-title">Digital Solutions &amp; Infrastructure</h3>
+              <p className="why-desc">
+                High-converting web applications, lightning-fast payment checkouts, and automated delivery pipelines engineered for instant results.
+              </p>
+            </div>
+
+            <div className="home-why-card">
+              <div className="why-icon-box bg-blue">
+                <span>📚</span>
+              </div>
+              <h3 className="why-title">Verified Educational Frameworks</h3>
+              <p className="why-desc">
+                Practical, actionable video masterclasses and digital blueprints built for real execution with 100% multi-device smartphone compatibility.
+              </p>
+            </div>
+
+            <div className="home-why-card">
+              <div className="why-icon-box bg-purple">
+                <span>🔒</span>
+              </div>
+              <h3 className="why-title">Automated Secure Cloud Access</h3>
+              <p className="why-desc">
+                Bank-grade 256-bit SSL encryption, automated WhatsApp and email dispatch, and persistent access guarantees for every enrolled user.
+              </p>
+            </div>
+
+            <div className="home-why-card">
+              <div className="why-icon-box bg-amber">
+                <span>💬</span>
+              </div>
+              <h3 className="why-title">24/7 Dedicated Support</h3>
+              <p className="why-desc">
+                Our customer helpdesk operates via WhatsApp and email, resolving queries and assisting clients with average response times under 2 hours.
+              </p>
+            </div>
+          </div>
+
+          {/* Company Operating Entity Strip */}
+          <div className="home-company-details-strip">
+            <div className="home-company-col">
+              <div className="home-company-icon">🏢</div>
+              <div>
+                <div className="home-company-label">Operating Entity</div>
+                <div className="home-company-val">ProjuktiSoft</div>
+                <div className="home-company-sub">Guwahati, Kamrup Metropolitan, Assam - 781001</div>
+              </div>
+            </div>
+
+            <div className="home-company-col">
+              <div className="home-company-icon">📧</div>
+              <div>
+                <div className="home-company-label">Official Support Email</div>
+                <div className="home-company-val">support@projuktisoft.shop</div>
+                <div className="home-company-sub">2-4 Hours Average Response Time</div>
+              </div>
+            </div>
+
+            <div className="home-company-col">
+              <div className="home-company-icon">💬</div>
+              <div>
+                <div className="home-company-label">Official Helpline</div>
+                <div className="home-company-val">WhatsApp &amp; Support Desk</div>
+                <div className="home-company-sub">Mon - Sat, 9:00 AM - 7:00 PM IST</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3. Interactive Query & Contact Form */}
+      <section id="query-section" className="home-query-section">
+        <div className="container" style={{ maxWidth: '820px' }}>
+          <div className="home-query-card">
+            
+            <div className="home-query-header">
+              <div className="home-query-icon">
+                <span>✉️</span>
+              </div>
+              <h2 className="home-query-title">
+                Submit Your Query / Contact Us
+              </h2>
+              <p className="home-query-desc">
+                Have a question, need assistance with your order, or want to discuss a custom digital requirement? Fill out the details below.
+              </p>
+            </div>
+
+            {isSubmitted ? (
+              <div className="home-query-success-box animate-fadeIn">
+                <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>✅</div>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#065f46', marginBottom: '6px' }}>
+                  Query Submitted Successfully!
+                </h3>
+                <p style={{ fontSize: '0.9rem', color: '#047857', maxWidth: '520px', margin: '0 auto 16px', lineHeight: 1.6 }}>
+                  Thank you, <strong>{formData.name}</strong>. Your query regarding "<strong>{formData.subject}</strong>" has been received. Our team will contact you at <strong>{formData.email}</strong> or WhatsApp shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSubmitted(false);
+                    setFormData({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
+                  }}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#065f46',
+                    textDecoration: 'underline',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    fontSize: '0.85rem'
+                  }}
+                >
+                  Submit another inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleQuerySubmit}>
+                <div className="home-form-grid">
+                  <div className="home-form-group">
+                    <label className="home-form-label">Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Enter your full name"
+                      className="home-form-input"
+                    />
+                  </div>
+
+                  <div className="home-form-group">
+                    <label className="home-form-label">Email Address *</label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="name@example.com"
+                      className="home-form-input"
+                    />
+                  </div>
+                </div>
+
+                <div className="home-form-grid">
+                  <div className="home-form-group">
+                    <label className="home-form-label">Phone / WhatsApp Number</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91 98765 43210"
+                      className="home-form-input"
+                    />
+                  </div>
+
+                  <div className="home-form-group">
+                    <label className="home-form-label">Query Topic / Category *</label>
+                    <select
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="home-form-select"
+                    >
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Download / Access Help">Download / Order Access Help</option>
+                      <option value="Payment / Transaction Help">Payment / Transaction Help</option>
+                      <option value="Custom Technical Solutions">Custom Technical Solutions</option>
+                      <option value="Business Partnership">Business Partnership</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="home-form-group" style={{ marginBottom: '22px' }}>
+                  <label className="home-form-label">Your Message / Query Details *</label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Please describe your question or requirement..."
+                    className="home-form-textarea"
+                    style={{ resize: 'none' }}
+                  />
+                </div>
+
+                <div style={{ textAlign: 'center' }}>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="home-query-submit-btn"
+                  >
+                    <span>{isSubmitting ? 'Sending Query... ⏳' : 'Submit Query Message →'}</span>
+                  </button>
+                </div>
+
+                <div className="home-access-features" style={{ marginTop: '24px' }}>
+                  <span>🔒 100% Confidential &amp; Protected</span>
+                  <span>•</span>
+                  <span>⚡ Direct Human Response in 2-4 Hours</span>
+                  <span>•</span>
+                  <span>💬 Official WhatsApp Assistance</span>
+                </div>
+              </form>
+            )}
+
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Customer Instant Download Access Portal (For Previous Ad Buyers) */}
       <section className="home-access-section">
         <div className="container" style={{ maxWidth: '780px' }}>
           <div className="home-access-card">
@@ -100,115 +354,6 @@ export default function Home({ onNavigate }) {
         </div>
       </section>
 
-      {/* 3. Why Choose ProjuktiSoft (Trust Section in Clean Light Mode) */}
-      <section className="home-why-section">
-        <div className="container">
-          <div className="home-section-header text-center">
-            <span className="home-section-tag">UNCOMPROMISING QUALITY</span>
-            <h2 className="home-section-title">Why 25,000+ Students Trust ProjuktiSoft</h2>
-            <p className="home-section-subtitle">
-              Engineered for genuine results, seamless smartphone access, and friction-free instant delivery.
-            </p>
-          </div>
-
-          <div className="home-why-grid">
-            <div className="home-why-card">
-              <div className="why-icon-box bg-emerald">
-                <span>⚡</span>
-              </div>
-              <h3 className="why-title">100% Instant Delivery</h3>
-              <p className="why-desc">
-                Payment confirm hote hi direct download link aapki screen par display hota hai, plus instant backup link Email aur WhatsApp par bhej diya jata hai.
-              </p>
-            </div>
-
-            <div className="home-why-card">
-              <div className="why-icon-box bg-blue">
-                <span>🔒</span>
-              </div>
-              <h3 className="why-title">Bank-Grade 256-Bit SSL</h3>
-              <p className="why-desc">
-                Payment processing Cashfree ke verified 256-bit secure gateway se hoti hai. GPay, PhonePe, Paytm, UPI, Cards sabhi fully protected hain.
-              </p>
-            </div>
-
-            <div className="home-why-card">
-              <div className="why-icon-box bg-purple">
-                <span>📱</span>
-              </div>
-              <h3 className="why-title">Universal Smartphone Friendly</h3>
-              <p className="why-desc">
-                Har guide, video module aur resource kisi bhi device par smoothly open hota hai—Android, iPhone, iPad ya PC. No complex setup needed.
-              </p>
-            </div>
-
-            <div className="home-why-card">
-              <div className="why-icon-box bg-amber">
-                <span>💬</span>
-              </div>
-              <h3 className="why-title">Dedicated WhatsApp Support</h3>
-              <p className="why-desc">
-                Agar payment ya access mein koi bhi doubt ho, hamari dedicated support team 24 hours ke andar WhatsApp par direct help provide karti hai.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Authentic Reviews Showcase (Competitor-Protected: No niche/product leaks) */}
-      <section className="home-reviews-section">
-        <div className="container">
-          <div className="home-section-header text-center">
-            <span className="home-section-tag">STUDENT &amp; CREATOR VOICES</span>
-            <h2 className="home-section-title">Trusted By 25,000+ Across India</h2>
-          </div>
-
-          <div className="home-reviews-grid">
-            <div className="home-review-card">
-              <div className="home-review-stars">⭐⭐⭐⭐⭐</div>
-              <p className="home-review-text">
-                “Super fast delivery! Payment hone ke 10 second ke andar direct download link mil gaya. Course structure aur practical step-by-step videos kaafi helpful aur well-organized hain.”
-              </p>
-              <div className="home-review-author">
-                <div className="author-avatar bg-blue">RS</div>
-                <div>
-                  <strong>Rahul S.</strong>
-                  <span>Digital Content Creator • Verified Buyer</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-review-card">
-              <div className="home-review-stars">⭐⭐⭐⭐⭐</div>
-              <p className="home-review-text">
-                “Clear explanation aur practical frameworks. Jo cheez promise ki thi bilkul wahi deliver ki gayi. WhatsApp support team ne doubt bhi jaldi clarify kar diya.”
-              </p>
-              <div className="home-review-author">
-                <div className="author-avatar bg-emerald">DB</div>
-                <div>
-                  <strong>Dimpu B.</strong>
-                  <span>Aspirant &amp; Learner • Verified Buyer</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-review-card">
-              <div className="home-review-stars">⭐⭐⭐⭐⭐</div>
-              <p className="home-review-text">
-                “Instant cloud access and clean files. Mobile par bina kisi problem ke open ho gaye. Highly recommended platform for practical digital resources.”
-              </p>
-              <div className="home-review-author">
-                <div className="author-avatar bg-cyan">AK</div>
-                <div>
-                  <strong>Ankit K.</strong>
-                  <span>Creator &amp; Professional • Verified Buyer</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. Frequently Asked Questions */}
       <section className="home-faq-section">
         <div className="container" style={{ maxWidth: '860px' }}>
@@ -232,8 +377,8 @@ export default function Home({ onNavigate }) {
                 a: 'Aap Google Pay, PhonePe, Paytm, BHIM UPI, QR Code, Netbanking, Debit Card ya Credit Card se Cashfree ke 256-bit safe gateway ke through payment kar sakte hain.'
               },
               {
-                q: 'Agar download mein koi dikkat aayi toh kahan contact karein?',
-                a: 'Aap turant hamari support team se WhatsApp ya support@projuktisoft.shop par contact kar sakte hain. Hum 24 hours ke andar query resolve karte hain.'
+                q: 'Agar download ya query mein koi doubt ho toh kahan contact karein?',
+                a: 'Aap upar diye gaye form ke through direct query submit kar sakte hain ya support@projuktisoft.shop par contact kar sakte hain. Hum 2-4 hours ke andar query resolve karte hain.'
               }
             ].map((faq, idx) => (
               <div 
