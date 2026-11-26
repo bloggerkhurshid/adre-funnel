@@ -33,6 +33,7 @@ const resolveCurrentRoute = () => {
   if (target === 'success') return 'success';
 
   if (!target || target === 'home' || target === 'store' || target === 'catalog') {
+    // Competitor-Protected Storefront: Root domain renders secure brand & access portal without revealing product catalog
     return 'home';
   }
 

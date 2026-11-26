@@ -25,31 +25,11 @@ export default function Navbar({ onNavigate }) {
           </div>
         </a>
 
-        {/* Desktop Navigation Menu */}
+        {/* Desktop Navigation Menu - Clean & Competitor-Protected */}
         <ul className="nav-menu">
           <li>
             <a href="/" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-              All Products
-            </a>
-          </li>
-          <li>
-            <a href="/fb-masterclass" onClick={(e) => { e.preventDefault(); handleNavClick('fb-masterclass'); }}>
-              FB Masterclass (₹299)
-            </a>
-          </li>
-          <li>
-            <a href="/adre" onClick={(e) => { e.preventDefault(); handleNavClick('adre'); }}>
-              ADRE Combo (₹99)
-            </a>
-          </li>
-          <li>
-            <a href="/cinemood-presets" onClick={(e) => { e.preventDefault(); handleNavClick('cinemood-presets'); }}>
-              Presets (₹99)
-            </a>
-          </li>
-          <li>
-            <a href="/spoken-english" onClick={(e) => { e.preventDefault(); handleNavClick('spoken-english'); }}>
-              English (₹149)
+              Home
             </a>
           </li>
           <li>
@@ -98,37 +78,13 @@ export default function Navbar({ onNavigate }) {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu - Clean & Competitor-Protected */}
       {isMobileMenuOpen && (
         <div className="nav-mobile-drawer">
           <ul className="nav-mobile-list">
             <li>
               <a href="/" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-                <span>🏠 All Products Catalog</span>
-                <span className="mobile-chevron">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="/fb-masterclass" onClick={(e) => { e.preventDefault(); handleNavClick('fb-masterclass'); }}>
-                <span>🔥 USA FB Masterclass (₹299)</span>
-                <span className="mobile-chevron">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="/adre" onClick={(e) => { e.preventDefault(); handleNavClick('adre'); }}>
-                <span>📚 ADRE 4-in-1 Combo (₹99)</span>
-                <span className="mobile-chevron">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="/cinemood-presets" onClick={(e) => { e.preventDefault(); handleNavClick('cinemood-presets'); }}>
-                <span>📸 CineMood Presets (₹99)</span>
-                <span className="mobile-chevron">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="/spoken-english" onClick={(e) => { e.preventDefault(); handleNavClick('spoken-english'); }}>
-                <span>💬 Spoken English (₹149)</span>
+                <span>🏠 Home</span>
                 <span className="mobile-chevron">→</span>
               </a>
             </li>

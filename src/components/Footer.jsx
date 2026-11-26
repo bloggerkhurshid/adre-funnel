@@ -12,7 +12,7 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <p className="footer-brand-desc">
-          Empowering competitive exam aspirants and students across India with premium, verified digital ebooks and interactive study bundles.
+          Empowering learners, creators, and professionals across India with premium, verified digital blueprints, masterclasses, and productivity toolkits.
         </p>
 
         {/* Mandatory Policy & Customer Access Links */}
@@ -43,7 +43,7 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <p className="footer-disclaimer-text">
-          Disclaimer: All study materials are educational practice tools. Selection in competitive exams depends on individual merit, preparation, and dedication.
+          Disclaimer: All digital programs and learning resources are educational tools. Success and financial outcomes depend on individual dedication, effort, and application.
         </p>
 
         <p className="footer-copyright-text">

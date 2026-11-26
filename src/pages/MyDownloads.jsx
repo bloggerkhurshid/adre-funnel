@@ -1,19 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { findOrdersByEmailOrPhone } from '../firebase';
 import { PRODUCTS, CTET_ORDER_BUMP, WEDDING_ORDER_BUMP, getProductById } from '../data/products';
 
 export default function MyDownloads({ onNavigate }) {
-  const [queryInput, setQueryInput] = useState('');
+  const [queryInput, setQueryInput] = useState(() => {
+    try {
+      return sessionStorage.getItem('pj_downloads_query') || '';
+    } catch (e) {
+      return '';
+    }
+  });
   const [isSearching, setIsSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [foundOrders, setFoundOrders] = useState([]);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    const query = queryInput.trim();
-    if (!query) return;
+  useEffect(() => {
+    const saved = queryInput.trim();
+    if (saved && !hasSearched) {
+      executeSearch(saved);
+    }
+  }, []);
 
+  const executeSearch = async (query) => {
     setIsSearching(true);
     setErrorMessage('');
     setHasSearched(true);
@@ -29,6 +38,13 @@ export default function MyDownloads({ onNavigate }) {
     } finally {
       setIsSearching(false);
     }
+  };
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    const query = queryInput.trim();
+    if (!query) return;
+    executeSearch(query);
   };
 
   // Deduplicate orders by product so repeat purchases appear only once

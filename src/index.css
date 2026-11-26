@@ -9737,6 +9737,120 @@ body.modal-open {
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
 }
 
+/* --- Home Access Portal Card (Competitor-Protected) --- */
+.home-access-section {
+  padding: 40px 0 20px;
+  background: #f8fafc;
+}
+
+.home-access-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 42px 32px;
+  text-align: center;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+}
+
+.home-access-icon {
+  width: 64px;
+  height: 64px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 18px;
+}
+
+.home-access-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 auto 10px;
+}
+
+.home-access-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  max-width: 580px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.home-access-form {
+  display: flex;
+  gap: 12px;
+  max-width: 540px;
+  margin: 0 auto 20px;
+  flex-wrap: wrap;
+}
+
+.home-access-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 13px 18px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #ffffff;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.home-access-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.home-access-btn {
+  padding: 13px 26px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.home-access-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.home-access-features {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  .home-access-card {
+    padding: 28px 18px;
+  }
+  .home-access-form {
+    flex-direction: column;
+  }
+  .home-access-input,
+  .home-access-btn {
+    width: 100%;
+  }
+}
+
 /* --- Hero Spotlight Product Card (Featured #1) --- */
 .home-spotlight-section {
   padding: 40px 0 20px;
