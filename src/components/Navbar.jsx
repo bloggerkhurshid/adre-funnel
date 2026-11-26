@@ -3,10 +3,23 @@ import React, { useState } from 'react';
 export default function Navbar({ onNavigate }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (route) => {
+  const handleNavClick = (route, anchor = '') => {
     setIsMobileMenuOpen(false);
+    if (anchor && window.location.pathname === '/' || window.location.pathname === '') {
+      const el = document.getElementById(anchor.replace('#', ''));
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     if (onNavigate) {
       onNavigate(route);
+      if (anchor) {
+        setTimeout(() => {
+          const el = document.getElementById(anchor.replace('#', ''));
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+      }
     }
   };
 
@@ -25,7 +38,7 @@ export default function Navbar({ onNavigate }) {
           </div>
         </a>
 
-        {/* Desktop Navigation Menu - Clean & Competitor-Protected */}
+        {/* Desktop Navigation Menu - Corporate Tech Agency */}
         <ul className="nav-menu">
           <li>
             <a href="/" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
@@ -33,28 +46,40 @@ export default function Navbar({ onNavigate }) {
             </a>
           </li>
           <li>
-            <a href="/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>
-              Contact Us
+            <a href="/#services" onClick={(e) => { e.preventDefault(); handleNavClick('home', 'services'); }}>
+              What We Do
             </a>
           </li>
           <li>
-            <a href="/my-downloads" onClick={(e) => { e.preventDefault(); handleNavClick('my-downloads'); }} className="nav-downloads-link">
-              📥 Access Downloads
+            <a href="/#about" onClick={(e) => { e.preventDefault(); handleNavClick('home', 'about'); }}>
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>
+              Contact
+            </a>
+          </li>
+          <li>
+            <a 
+              href="/#query-section" 
+              onClick={(e) => { e.preventDefault(); handleNavClick('home', 'query-section'); }}
+              style={{
+                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                color: '#ffffff',
+                padding: '7px 18px',
+                borderRadius: '999px',
+                fontWeight: 700,
+                fontSize: '0.84rem'
+              }}
+            >
+              Get in Touch
             </a>
           </li>
         </ul>
 
-        {/* Mobile Action Controls (Direct Downloads Pill + Hamburger Toggle) */}
+        {/* Mobile Hamburger Toggle */}
         <div className="nav-mobile-actions">
-          <button
-            type="button"
-            className="nav-mobile-download-btn"
-            onClick={() => handleNavClick('my-downloads')}
-            title="Access Your Downloads"
-          >
-            📥 Downloads
-          </button>
-
           <button
             type="button"
             className="nav-hamburger-btn"
@@ -78,7 +103,7 @@ export default function Navbar({ onNavigate }) {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu - Clean & Competitor-Protected */}
+      {/* Mobile Drawer Menu - Corporate Tech Agency */}
       {isMobileMenuOpen && (
         <div className="nav-mobile-drawer">
           <ul className="nav-mobile-list">
@@ -89,15 +114,27 @@ export default function Navbar({ onNavigate }) {
               </a>
             </li>
             <li>
+              <a href="/#services" onClick={(e) => { e.preventDefault(); handleNavClick('home', 'services'); }}>
+                <span>💻 What We Do (Services)</span>
+                <span className="mobile-chevron">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/#about" onClick={(e) => { e.preventDefault(); handleNavClick('home', 'about'); }}>
+                <span>🏢 About ProjuktiSoft</span>
+                <span className="mobile-chevron">→</span>
+              </a>
+            </li>
+            <li>
               <a href="/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>
                 <span>💬 Contact Customer Support</span>
                 <span className="mobile-chevron">→</span>
               </a>
             </li>
             <li className="mobile-highlight-item">
-              <a href="/my-downloads" onClick={(e) => { e.preventDefault(); handleNavClick('my-downloads'); }}>
-                <span>📥 Access My Purchased Files</span>
-                <span className="mobile-badge-new">INSTANT</span>
+              <a href="/#query-section" onClick={(e) => { e.preventDefault(); handleNavClick('home', 'query-section'); }}>
+                <span>✉️ Discuss Your Project / Inquiry</span>
+                <span className="mobile-badge-new">SUBMIT</span>
               </a>
             </li>
           </ul>

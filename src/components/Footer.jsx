@@ -12,25 +12,21 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <p className="footer-brand-desc">
-          Empowering learners, creators, and professionals across India with premium, verified digital blueprints, masterclasses, and productivity toolkits.
+          ProjuktiSoft is a technology consulting and software engineering firm. We engineer scalable web platforms, high-performance digital architectures, and custom automation solutions.
         </p>
 
-        {/* Mandatory Policy & Customer Access Links */}
+        {/* Corporate Legal & Support Links */}
         <div className="policy-links-row">
-          <a href="/my-downloads" onClick={(e) => { e.preventDefault(); onNavigate('my-downloads'); }} className="footer-downloads-link">
-            ⚡ Access My Downloads
-          </a>
-          <span>•</span>
           <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }}>
             Contact Us
           </a>
           <span>•</span>
           <a href="/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }}>
-            Terms & Conditions
+            Terms &amp; Conditions
           </a>
           <span>•</span>
           <a href="/refund-policy" onClick={(e) => { e.preventDefault(); onNavigate('refund'); }}>
-            Refunds & Cancellations
+            Refunds &amp; Cancellations
           </a>
           <span>•</span>
           <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }}>
@@ -43,14 +39,13 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <p className="footer-disclaimer-text">
-          Disclaimer: All digital programs and learning resources are educational tools. Success and financial outcomes depend on individual dedication, effort, and application.
+          Disclaimer: All technical services, web platforms, and digital solutions are engineered according to industry best practices and client specifications.
         </p>
 
         <p className="footer-copyright-text">
-          © 2026 ProjuktiSoft. All rights reserved.
+          © 2026 ProjuktiSoft. All rights reserved. Registered in Assam, India.
         </p>
       </div>
     </footer>
   );
 }
-
